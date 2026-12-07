@@ -10,7 +10,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'jdx/jactionlint@v2.7.1'
+        - 'jdx/jactionlint@v2.7.0'
         - 'jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
@@ -48,9 +48,9 @@ dependencies:
         commit: 'sha1-2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
         owner_id: 9919
         repo_id: 259445878
-    'jdx/jactionlint@v2.7.1':
-        ref: 'v2.7.1'
-        commit: 'sha1-78d575f30adb2ba976bff105df28d1c152f2b14e'
+    'jdx/jactionlint@v2.7.0':
+        ref: 'v2.7.0'
+        commit: 'sha1-1342457921f4894b882889c5beaa42ff39d417e4'
         owner_id: 216188
         repo_id: 1404951382
         uses:

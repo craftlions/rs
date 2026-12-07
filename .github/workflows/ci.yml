@@ -49,7 +49,7 @@ jobs:
           path: ~/.cache/jactionlint
           key: jactionlint-online-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: jactionlint-online-
-      - uses: jdx/jactionlint@v2.7.1
+      - uses: jdx/jactionlint@v2.7.0
         with:
           executable: ${{ steps.jactionlint-bin.outputs.path }}
           online: true
