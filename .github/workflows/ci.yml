@@ -24,16 +24,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # Tool downloads are verified against mise.lock checksums, so a poisoned cache cannot change what is installed.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/mise/downloads-cas
           key: mise-downloads-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock') }}
       # aube-lock.yaml + mise.lock (node/aube versions) fully determine node_modules.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache@v6.1.0
         with:
           path: node_modules
           key: aube-nm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock', 'aube-lock.yaml', 'aube-workspace.yaml', 'package.json') }}
@@ -44,17 +44,17 @@ jobs:
       - id: jactionlint-bin
         run: echo "path=$(mise which jactionlint)" >> "$GITHUB_OUTPUT"
       # Online check answers are cached between runs; GitHub cache keys are immutable, hence the run ID.
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@v6.1.0
         with:
           path: ~/.cache/jactionlint
           key: jactionlint-online-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: jactionlint-online-
-      - uses: jdx/jactionlint@72c00452809bcca05b8bc12acdcf15dd7a9c1c5e # v2.6.0
+      - uses: jdx/jactionlint@v2.7.1
         with:
           executable: ${{ steps.jactionlint-bin.outputs.path }}
           online: true
           strict-exit: true
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/save@v6.1.0
         if: ${{ !cancelled() }}
         with:
           path: ~/.cache/jactionlint
@@ -80,10 +80,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache@v6.1.0
         with:
           path: node_modules
           key: aube-nm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock', 'aube-lock.yaml', 'aube-workspace.yaml', 'package.json') }}
