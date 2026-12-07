@@ -50,10 +50,10 @@
     "LICENSE*"
   ],
   "devDependencies": {
-    "@changesets/cli": "3.0.3",
-    "@changesets/config": "4.0.1",
+    "@changesets/cli": "3.1.0",
+    "@changesets/config": "4.1.0",
     "@napi-rs/cli": "3.11.1",
     "@types/node": "26.6.11",
-    "typescript": "7.1.0-beta"
+    "typescript": "7.0.2"
   }
 }
