@@ -1,11 +1,11 @@
 min_version = "2026.11.14"
 
 [tools]
-node = "26.13.1"
+node = "26.14.0"
 aube = "2.11.0"
-rust = { version = "1.100.0", profile = "default" }
+rust = { version = "1.100.1", profile = "default" }
 # Workflow linting only; not needed on the Windows release runner.
-jactionlint = { version = "2.6.0", os = ["linux", "macos"] }
+jactionlint = { version = "2.7.1", os = ["linux", "macos"] }
 shellcheck = { version = "0.11.0", os = ["linux", "macos"] }
 
 [settings]

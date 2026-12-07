@@ -2,7 +2,7 @@
 # Keep the version in sync with mise.toml.
 
 [tools]
-rust = { version = "1.100.0", profile = "default", targets = [
+rust = { version = "1.100.1", profile = "default", targets = [
   "aarch64-apple-darwin",
   "x86_64-apple-darwin",
   "x86_64-unknown-linux-gnu",
