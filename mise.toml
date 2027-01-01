@@ -66,7 +66,7 @@ description = "Run the node:test suite against sample.pdf"
 alias = "t"
 depends = ["build", "local-pdfium"]
 deny_net = true
-run = "node --test test.js"
+run = "node --test test.js scripts/third-party.test.ts"
 
 [tasks.fetch]
 description = "Download Rust crates so sandboxed tasks can run offline"

@@ -63,7 +63,19 @@ async function lockChecksums(): Promise<Map<string, string>> {
   return checksums;
 }
 
-/** The local crate and every crate reachable from it through normal (non-build, non-dev) dependencies on `target`. */
+/**
+ * `name@version` of every crate cargo compiles for `target`. The `cargo metadata` graph also contains optional crates
+ * that no enabled feature turns on.
+ */
+async function compiledCrates(target: string): Promise<Set<string>> {
+  const { stdout } = await execFile(
+    "cargo",
+    ["tree", "--locked", "--offline", "--target", target, "--edges", "normal", "--prefix", "none", "--format", "{p}"],
+  );
+  return new Set([...stdout.matchAll(/^(\S+) v(\S+)/gm)].map(([, name, version]) => `${name}@${version}`));
+}
+
+/** The local crate and every crate compiled for `target` through its normal (non-build, non-dev) dependencies. */
 export async function rustCrates(target: string): Promise<{ root: Crate; crates: Crate[] }> {
   const { stdout } = await execFile(
     "cargo",
@@ -72,8 +84,10 @@ export async function rustCrates(target: string): Promise<{ root: Crate; crates:
   );
   const metadata = JSON.parse(stdout) as Metadata;
   const checksums = await lockChecksums();
+  const compiled = await compiledCrates(target);
   const packages = new Map(metadata.packages.map((p) => [p.id, p]));
   const nodes = new Map(metadata.resolve.nodes.map((n) => [n.id, n]));
+  const isCompiled = (id: string) => compiled.has(`${packages.get(id)?.name}@${packages.get(id)?.version}`);
 
   const crates = new Map<string, Crate>();
   const visit = (id: string) => {
@@ -81,7 +95,9 @@ export async function rustCrates(target: string): Promise<{ root: Crate; crates:
     const pkg = packages.get(id);
     const node = nodes.get(id);
     if (!pkg || !node) throw new Error(`cargo metadata is missing ${id}`);
-    const dependsOn = node.deps.filter((d) => d.dep_kinds.some((k) => k.kind === null)).map((d) => d.pkg);
+    const dependsOn = node.deps
+      .filter((d) => d.dep_kinds.some((k) => k.kind === null) && isCompiled(d.pkg))
+      .map((d) => d.pkg);
     crates.set(id, {
       id,
       name: pkg.name,
