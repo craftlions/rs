@@ -11,7 +11,7 @@ crate-type = ["cdylib"]
 [dependencies]
 napi = { version = "3.18.0", features = ["napi10"] }
 napi-derive = "3.9.0"
-pdfium-render = { version = "0.9.7" }
+pdfium-render = { version = "0.9.8" }
 # Only the PNG encoder; pdfium-render enables the JPEG decoder it needs itself.
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 url = "2.5.9"
