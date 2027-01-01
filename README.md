@@ -67,7 +67,7 @@ Prebuilt binaries (native `.node` addon + checksum-verified PDFium shared librar
 
 ## Development
 
-The toolchain (Node.js, Rust, `aube`, and on Linux/macOS `jactionlint` and `shellcheck`) is pinned in `mise.toml` and locked in `mise.lock`. `mise` installs Node.js dependencies automatically before `mise run` / `mise exec` via `[deps.aube]`.
+The toolchain (Node.js, Rust, `aube`, and on Linux/macOS `arbitre` and `shellcheck`) is pinned in `mise.toml` and locked in `mise.lock`. `mise` installs Node.js dependencies automatically before `mise run` / `mise exec` via `[deps.aube]`.
 
 ```sh
 mise install               # install the pinned toolchain

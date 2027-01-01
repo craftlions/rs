@@ -1,8 +1,8 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json
 profile: pedantic
 
 rules:
-  # `jactionlint --fix` adds a 20 minute timeout to jobs that have none.
+  # `arbitre --fix` adds a 20 minute timeout to jobs that have none.
   missing-timeout:
     default-minutes: 20
   timeout-too-long:
@@ -16,7 +16,7 @@ rules:
       - changesets/action
       - jdx/*
 
-# Checks that branch protection requires; jactionlint fails when a workflow change would stop them reporting.
+# Checks that branch protection requires; arbitre fails when a workflow change would stop them reporting.
 required-checks:
   - name: Lint and type-check
     events: [pull_request]
@@ -25,7 +25,7 @@ required-checks:
 
 online: true
 
-# Defaults for the manual `jactionlint update` (pin by SHA with a version comment).
+# Defaults for the manual `arbitre update` (pin by SHA with a version comment).
 update:
   freeze: true
   cooldown-days: 3

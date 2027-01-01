@@ -41,24 +41,13 @@ jobs:
         with:
           mise-env: ci
           cache: false
-      - id: jactionlint-bin
-        run: echo "path=$(mise which jactionlint)" >> "$GITHUB_OUTPUT"
-      # Online check answers are cached between runs; GitHub cache keys are immutable, hence the run ID.
-      - uses: actions/cache/restore@v6.1.0
+      - id: arbitre-bin
+        run: echo "path=$(mise which arbitre)" >> "$GITHUB_OUTPUT"
+      - uses: jdx/arbitre@v3.2.0
         with:
-          path: ~/.cache/jactionlint
-          key: jactionlint-online-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: jactionlint-online-
-      - uses: jdx/jactionlint@v2.7.0
-        with:
-          executable: ${{ steps.jactionlint-bin.outputs.path }}
+          executable: ${{ steps.arbitre-bin.outputs.path }}
           online: true
           strict-exit: true
-      - uses: actions/cache/save@v6.1.0
-        if: ${{ !cancelled() }}
-        with:
-          path: ~/.cache/jactionlint
-          key: jactionlint-online-${{ github.run_id }}-${{ github.run_attempt }}
       - run: mise fmt --check
       # Offline: mise.lock and mise.release.lock cover every tool, platform and checksum a locked install needs.
       - run: mise lock --check
