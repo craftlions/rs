@@ -32,11 +32,6 @@ jobs:
         with:
           path: ~/.cache/mise/downloads-cas
           key: mise-downloads-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock') }}
-      # aube-lock.yaml + mise.lock (node/aube versions) fully determine node_modules.
-      - uses: actions/cache@v6.1.0
-        with:
-          path: node_modules
-          key: aube-nm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock', 'aube-lock.yaml', 'aube-workspace.yaml', 'package.json') }}
       - uses: $/.github/actions/setup
         with:
           mise-env: ci
@@ -72,10 +67,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/cache@v6.1.0
-        with:
-          path: node_modules
-          key: aube-nm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock', 'aube-lock.yaml', 'aube-workspace.yaml', 'package.json') }}
       - uses: $/.github/actions/setup
         with:
           mise-env: ci

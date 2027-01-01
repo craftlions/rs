@@ -12,6 +12,6 @@ minimumReleaseAge: 4320
 useDefaultTrustedDependencies: false
 allowBuilds: {}
 
-# Check against OSV on every install, also when node_modules is restored from a cache.
+# Check against OSV on every install, also when node_modules is already up to date.
 advisoryBloomCheck: "on"
 advisoryCheckEveryInstall: true
