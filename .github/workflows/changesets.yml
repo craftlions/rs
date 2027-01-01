@@ -34,7 +34,7 @@ jobs:
       # With pending changesets: open or update the "Version Packages" PR (mise run version also syncs Cargo.toml).
       # Without (i.e. after that PR is merged): `changeset tag` tags the new version; existing tags are skipped.
       - id: changesets
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           version-script: mise run version
           publish-script: aube exec -- changeset tag
