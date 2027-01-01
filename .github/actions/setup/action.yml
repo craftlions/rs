@@ -19,9 +19,9 @@ runs:
       run: echo "MISE_PARANOID=plugins,provenance" >> "$GITHUB_ENV"
 
     # Installs the tools pinned in mise.toml (and mise.<env>.toml); mise.lock triggers `mise install --locked`.
-    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+    - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
       with:
-        version: 2026.11.14
+        version: 2026.12.21
         mise_env: ${{ inputs.mise-env }}
         cache: ${{ inputs.cache }}
 
