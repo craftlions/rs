@@ -72,7 +72,7 @@ const pdfiumRef = `pkg:github/bblanchon/pdfium-binaries@${encodeURIComponent(loc
 const bundled = new Map<string, string[]>();
 for (const [file] of await pdfiumLicenseTexts("linux-x64-gnu")) {
   if (file === "pdfium.txt" || file === "pdfium-binaries.txt") continue;
-  const name = file.replace(/\.(txt|md|ijg)$/, "").replace(/-(Apache2-LLVM|Boost)$/, "");
+  const name = file.replace(/\.(txt|md|html|ijg)$/, "").replace(/-(Apache2-LLVM|Boost)$/, "");
   bundled.set(name, [...(bundled.get(name) ?? []), file]);
 }
 const pdfium: Component = {

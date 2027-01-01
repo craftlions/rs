@@ -1,22 +1,22 @@
 {
-  "release": "chromium/8193",
-  "version": "160.0.8193.0",
+  "release": "chromium/8244",
+  "version": "162.0.8244.0",
   "assets": {
     "darwin-arm64": {
       "name": "pdfium-mac-arm64.tgz",
-      "sha256": "c300f2e27aa33b08d68ca0170491a0d99197eea932f63b817d57745d0ab22ca0"
+      "sha256": "507d694c4da611fd9209459644ec85742db0f134baed0fd547f349fa55b334e7"
     },
     "darwin-x64": {
       "name": "pdfium-mac-x64.tgz",
-      "sha256": "01d8ffa1fb48a26ce0a397a10f2e2190be2dafeac66342521e57c9752a4e7cf0"
+      "sha256": "82611dfa1f07fb0115910d42c44c6a160736a05fdfa335dff521f50d2844c071"
     },
     "linux-x64-gnu": {
       "name": "pdfium-linux-x64.tgz",
-      "sha256": "36c4e0662cd8189e43a67632dc39ed895ff80d68d51213058f17cc2d186845d3"
+      "sha256": "ad5d71bf468039425f6022ddcb1e4e30059dba4f5b72c65a22cd1f9b4d9aff44"
     },
     "win32-x64-msvc": {
       "name": "pdfium-win-x64.tgz",
-      "sha256": "7af887b8d1644395b5b2f536c67e58c8901e6cd5d3ae78b6d1aa94e6cb92017f"
+      "sha256": "10b05c6add7e0cdc5d675321b794215356c3ec48bff410c673d62a83538b798b"
     }
   }
 }
