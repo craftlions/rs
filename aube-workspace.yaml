@@ -15,3 +15,6 @@ allowBuilds: {}
 # Check against OSV on every install, also when node_modules is already up to date.
 advisoryBloomCheck: "on"
 advisoryCheckEveryInstall: true
+
+# Fail installs when a dependency declares an engines.node range that excludes the current Node.js.
+engineStrict: true
