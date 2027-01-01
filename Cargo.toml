@@ -9,15 +9,15 @@ license = "MIT"
 crate-type = ["cdylib"]
 
 [dependencies]
-napi = { version = "3.16.3", features = ["napi10"] }
-napi-derive = "3.7.2"
+napi = { version = "3.18.0", features = ["napi10"] }
+napi-derive = "3.9.0"
 pdfium-render = { version = "0.9.7" }
 # Only the PNG encoder; pdfium-render enables the JPEG decoder it needs itself.
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 url = "2.5.9"
 
 [build-dependencies]
-napi-build = "2.7.0"
+napi-build = "2.8.0"
 
 [lints.rust]
 unused_qualifications = "warn"

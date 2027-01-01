@@ -123,7 +123,7 @@ jobs:
       - name: Bindings match the release version
         run: |
           version="$(node -p 'require("./package.json").version')"
-          grep -q "bindingPackageVersion !== '$version'" index.js || {
+          grep -qF "bindingPackageVersion) !== '$version'" index.js || {
             echo "::error::index.js was not generated for $version"
             exit 1
           }
